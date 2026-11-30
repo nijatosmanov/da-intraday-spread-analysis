@@ -35,3 +35,19 @@ def load_da_price(path, sequence):
     out = pd.DataFrame({"da_price": df["Day-ahead Price (EUR/MWh)"].values}, index=start)
     out.index.name = "delivery_start_utc"
     return out
+
+def load_epex(path, date):
+    """EPEX continuous intraday results for one day (quarter-hours only).
+    date: 'YYYY-MM-DD' (the file itself has no date)."""
+    df = pd.read_csv(path)
+    df = df[df["Product"] == "Quarter-hour"]
+    start = pd.to_datetime(date + " " + df["Delivery period"].str[:5], format="%Y-%m-%d %H:%M")
+    start = start.dt.tz_localize("Europe/Berlin").dt.tz_convert("UTC")
+    out = pd.DataFrame({
+        "id_full": df["ID Full (EUR/MWh)"].values,
+        "id3": df["ID3 (EUR/MWh)"].values,
+        "id1": df["ID1 (EUR/MWh)"].values,
+        "id_volume_mwh": df["Volume (MWh)"].values,
+    }, index=start)
+    out.index.name = "delivery_start_utc"
+    return out
