@@ -1,5 +1,13 @@
 import pandas as pd
+from pathlib import Path
 
+
+def load_all_epex(folder):
+    """Load every data/raw/epex_id_YYYY-MM-DD.csv file; the date comes from the file name."""
+    files = sorted(Path(folder).glob("epex_id_*.csv"))
+    days = [load_epex(f, f.stem.replace("epex_id_", "")) for f in files]
+    print(f"EPEX days loaded: {len(files)}")
+    return pd.concat(days)
 
 def load_smard(path):
     """Read a SMARD quarter-hour export.
@@ -50,4 +58,17 @@ def load_epex(path, date):
         "id_volume_mwh": df["Volume (MWh)"].values,
     }, index=start)
     out.index.name = "delivery_start_utc"
+    return out
+def load_all_id_aep(folder):
+    """Load every data/raw/netztransparenz_id_aep_YYYY-MM-DD.csv (times in UTC)."""
+    files = sorted(Path(folder).glob("netztransparenz_id_aep_*.csv"))
+    parts = []
+    for f in files:
+        df = pd.read_csv(f, sep=";", na_values="N.A.", dtype={"Datum": str, "von": str})
+        start = pd.to_datetime(df["Datum"] + " " + df["von"], format="%d.%m.%Y %H:%M")
+        start = pd.DatetimeIndex(start).tz_localize("UTC")
+        parts.append(pd.DataFrame({"id_aep": df["ID AEP in EUR/MWh"].values}, index=start))
+    out = pd.concat(parts)
+    out.index.name = "delivery_start_utc"
+    print(f"ID AEP days loaded: {len(files)}")
     return out
