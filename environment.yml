@@ -1,0 +1,11 @@
+name: da-intraday
+channels:
+  - defaults
+dependencies:
+  - jupyter
+  - numpy
+  - ipykernel
+  - pandas
+  - python=3.12
+  - matplotlib
+prefix: /Users/nijatosmanov/opt/anaconda3/envs/da-intraday
