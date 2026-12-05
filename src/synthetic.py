@@ -1,3 +1,9 @@
+"""Synthetic intraday prices (ID AEP, ID3, ID1) for days without real intraday data.
+
+All parameters are learned from the REAL rows only, and real values are never changed.
+Every generated column gets a ``*_source`` column ('real' / 'synthetic').
+See the README section "Why synthetic data" for what this can and cannot show.
+"""
 import numpy as np
 import pandas as pd
 

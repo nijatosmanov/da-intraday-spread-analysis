@@ -1,5 +1,6 @@
 ,trades,days,win_rate_%,avg_profit_eur_mwh,total_eur_1MW,max_drawdown_eur
-Blueprint: buy on wind drop | ID3 → ID1,68.0,11.0,61.8,5.5,94.2,-50.6
-Both sides | ID3 → ID1,323.0,33.0,59.1,3.5,285.6,-101.8
-Both sides | ID3 → ID AEP,323.0,33.0,78.6,34.9,2815.5,-65.1
-WRONG: entry at DA | → ID1,323.0,33.0,70.3,20.7,1670.2,-55.1
+Buy on wind drop | ID3 → ID1,68.0,11.0,61.8,5.5,94.2,-50.6
+Buy and sell | ID3 → ID1,323.0,33.0,59.1,3.5,285.6,-101.8
+Buy and sell | ID3 → final minutes,323.0,33.0,78.6,34.9,2815.5,-65.1
+Mistake: entry at DA price | → ID1,323.0,33.0,70.3,20.7,1670.2,-55.1
+Real EPEX days only | ID3 → ID1,2.0,1.0,100.0,0.5,0.3,0.0
